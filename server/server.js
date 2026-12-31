@@ -504,6 +504,26 @@ function getLanAddresses() {
   return ips;
 }
 
+function startKeepAlive() {
+  const baseUrl = (process.env.KEEP_ALIVE_URL || process.env.RENDER_EXTERNAL_URL || '')
+    .trim()
+    .replace(/\/$/, '');
+  if (!baseUrl) return;
+
+  const intervalMs = 14 * 60 * 1000; // 14 minutes
+  const healthUrl = `${baseUrl}/api/health`;
+  console.log(`Keep-alive enabled: pinging ${healthUrl} every 14 min`);
+
+  setInterval(async () => {
+    try {
+      const res = await fetch(healthUrl);
+      console.log(`Keep-alive ping: ${res.status}`);
+    } catch (err) {
+      console.warn('Keep-alive ping failed:', err.message);
+    }
+  }, intervalMs);
+}
+
 async function start() {
   await mongoose.connect(MONGO_URI);
   console.log(`MongoDB connected: ${MONGO_URI}`);
@@ -514,6 +534,7 @@ async function start() {
       console.log(`  Mobile:  http://${ip}:${PORT}`);
     }
     console.log('');
+    startKeepAlive();
   });
 }
 
