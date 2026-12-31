@@ -1,0 +1,9 @@
+{
+  "name": "WorkDi — Shared Work Lobby",
+  "short_name": "WorkDi",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0d17",
+  "theme_color": "#6366f1",
+  "description": "MERN stack mobile-first shared lobby calendar to log and view daily team work."
+}
