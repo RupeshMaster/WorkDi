@@ -510,9 +510,9 @@ function startKeepAlive() {
     .replace(/\/$/, '');
   if (!baseUrl) return;
 
-  const intervalMs = 14 * 60 * 1000; // 14 minutes
+  const intervalMs = 12 * 60 * 1000; // 12 minutes
   const healthUrl = `${baseUrl}/api/health`;
-  console.log(`Keep-alive enabled: pinging ${healthUrl} every 14 min`);
+  console.log(`Keep-alive enabled: pinging ${healthUrl} every 12 min`);
 
   setInterval(async () => {
     try {
